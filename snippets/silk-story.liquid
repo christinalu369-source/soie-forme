@@ -100,7 +100,8 @@
                   {%- assign target_scene = block.settings.cta_scene | default: 2 -%}
                   {%- assign hero_cta_href = '#silk-story-scene-' | append: target_scene -%}
                 {%- endif -%}
-                <a class="silk-story__pill" href="{{ hero_cta_href }}">
+                {%- comment -%} A link out (usually the shop) gets the solid olive look of the closing button {%- endcomment -%}
+                <a class="silk-story__pill{% if block.settings.cta_action == 'link' %} silk-story__pill--solid{% endif %}" href="{{ hero_cta_href }}">
                   {{ block.settings.cta_label }} <span aria-hidden="true">&#8594;</span>
                 </a>
               {%- endif -%}

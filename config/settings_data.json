@@ -156,7 +156,7 @@
             "settings": {
               "mark": "<p>Now, your turn.</p>",
               "sub": "",
-              "cta_label": "",
+              "cta_label": "Shop the collection",
               "cta_url": "/collections",
               "link_1_label": "Our story",
               "link_1_url": "/pages/about",

@@ -617,6 +617,19 @@
   border-color: var(--olive);
 }
 
+/* Solid variant: matches the closing card's "Shop the collection" button */
+.silk-story__pill--solid {
+  background: var(--olive);
+  border-color: var(--olive);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.silk-story__pill--solid:hover {
+  background: var(--olive-light);
+  border-color: var(--olive-light);
+}
+
 /* Scroll hint pinned to the bottom of the hero, clearing the filmstrip */
 .silk-story__scene--hero .silk-story__scroll-hint {
   position: absolute;
