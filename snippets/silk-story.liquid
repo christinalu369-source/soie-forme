@@ -149,19 +149,26 @@
               >
                 {{ block.settings.cta_label }}
               </a>
+            {%- endif -%}
 
-              {%- comment -%} Secondary ways out of the story {%- endcomment -%}
-              {%- if block.settings.link_1_label != blank or block.settings.link_2_label != blank -%}
-                <div class="silk-story__links">
-                  {%- if block.settings.link_1_label != blank -%}
-                    <a class="silk-story__link" href="{{ block.settings.link_1_url | default: '/' }}">{{ block.settings.link_1_label }}</a>
-                  {%- endif -%}
-                  {%- if block.settings.link_2_label != blank -%}
-                    <a class="silk-story__link" href="{{ block.settings.link_2_url | default: '/' }}">{{ block.settings.link_2_label }}</a>
-                  {%- endif -%}
-                </div>
-              {%- endif -%}
-            {%- else -%}
+            {%- comment -%}
+              Secondary ways out of the story. Shown with or without a main
+              button, so a closing card can drop its button (e.g. when the
+              shop CTA lives on the cover) and still offer somewhere to go.
+            {%- endcomment -%}
+            {%- if block.settings.link_1_label != blank or block.settings.link_2_label != blank -%}
+              <div class="silk-story__links">
+                {%- if block.settings.link_1_label != blank -%}
+                  <a class="silk-story__link" href="{{ block.settings.link_1_url | default: '/' }}">{{ block.settings.link_1_label }}</a>
+                {%- endif -%}
+                {%- if block.settings.link_2_label != blank -%}
+                  <a class="silk-story__link" href="{{ block.settings.link_2_url | default: '/' }}">{{ block.settings.link_2_label }}</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+            {%- comment -%} Only an opening card with nothing to click points onward {%- endcomment -%}
+            {%- if forloop.first and block.settings.cta_label == blank -%}
               <div class="silk-story__scroll-hint" aria-hidden="true">
                 Scroll <span>&#8595;</span>
               </div>
