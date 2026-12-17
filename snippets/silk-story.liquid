@@ -1,9 +1,10 @@
 {% comment %}
   SILK STORY — shared markup for every story-driven page.
 
-  Rendered by both `section-silk-story` (the homepage) and
-  `section-forme-story` (the Forme side page), each passing its own
-  `section` so blocks and settings stay independent per page.
+  Rendered by `section-silk-story` (the homepage). Built to be shared:
+  another story page passes its own `section` so blocks and settings stay
+  independent per page. (`section-forme-story`, the Forme side page, did
+  this; it is parked in archive/forme-by-soie/ for now.)
 
   Usage: {% render 'silk-story', section: section %}
 {% endcomment %}
