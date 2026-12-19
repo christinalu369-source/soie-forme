@@ -1,0 +1,86 @@
+{% comment %}
+  Section: Main Cart
+  The /cart page. Shopify only serves /cart when the theme has a
+  templates/cart.json — without it the route 404s.
+  Uses Shopify's native cart form: updates[] posts to /cart,
+  the "checkout" button redirects to Shopify checkout.
+{% endcomment %}
+
+<div class="cart-page">
+
+  <header class="cart-page__header">
+    <p class="cart-page__eyebrow">{{ section.settings.eyebrow | default: 'Your selection' }}</p>
+    <h1 class="cart-page__title">Cart</h1>
+  </header>
+
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-page__form" novalidate>
+
+      <ul class="cart-page__items" role="list">
+        {%- for item in cart.items -%}
+          <li class="cart-item">
+
+            <a href="{{ item.url }}" class="cart-item__media">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 300 | image_tag: alt: item.product.title, loading: 'lazy', class: 'cart-item__image' }}
+              {%- endif -%}
+            </a>
+
+            <div class="cart-item__details">
+              <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-item__variant">{{ item.variant.title }}</p>
+              {%- endunless -%}
+
+              <p class="cart-item__price">{{ item.final_price | money }}</p>
+
+              <div class="cart-item__actions">
+                <label class="visually-hidden" for="qty-{{ item.key }}">Quantity for {{ item.product.title }}</label>
+                <input type="number" id="qty-{{ item.key }}" name="updates[]" value="{{ item.quantity }}" min="0" class="cart-item__qty">
+                <a href="{{ item.url_to_remove }}" class="cart-item__remove">Remove</a>
+              </div>
+            </div>
+
+            <p class="cart-item__line-total">{{ item.final_line_price | money }}</p>
+
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="cart-page__footer">
+        <div class="cart-page__subtotal">
+          <span>Subtotal</span>
+          <span>{{ cart.total_price | money }}</span>
+        </div>
+        <p class="cart-page__note">Shipping and taxes calculated at checkout.</p>
+
+        <div class="cart-page__buttons">
+          <button type="submit" name="update" class="cart-page__btn cart-page__btn--ghost">Update</button>
+          <button type="submit" name="checkout" class="cart-page__btn">Check out</button>
+        </div>
+      </div>
+
+    </form>
+  {%- else -%}
+    <div class="cart-page__empty">
+      <p>Your cart is empty.</p>
+      <a href="{{ routes.collections_url }}" class="cart-page__btn">Browse collections</a>
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Your selection"
+    }
+  ]
+}
+{% endschema %}
