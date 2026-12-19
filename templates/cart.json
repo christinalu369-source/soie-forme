@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "section-main-cart",
+      "settings": {
+        "eyebrow": "Your selection"
+      }
+    }
+  },
+  "order": ["main"]
+}
